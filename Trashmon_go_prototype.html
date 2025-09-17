@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>TrashMon Go — Prototype</title>
+<style>
+html,body{margin:0;padding:0;height:100%;background:#0f1720;font-family:'Inter',sans-serif;color:#fff;display:flex;align-items:center;justify-content:center;}
+.app{width:405px;height:720px;background:linear-gradient(180deg,#071012,#0f1720);border-radius:24px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(0,0,0,0.6);display:flex;flex-direction:column;}
+header{background:rgba(255,255,255,0.04);padding:10px;text-align:center;font-weight:700;font-size:16px;}
+.screen{flex:1;overflow-y:auto;display:none;padding:12px;position:absolute;width:100%;height:calc(100% - 50px);top:0;left:0;transition:opacity 0.4s ease-in-out;opacity:0;}
+.screen.active{display:block;position:relative;opacity:1;}
+h2{margin:8px 0;font-size:18px;}
+h3{margin:6px 0;font-size:16px;}
+.muted{color:#9aa7a3;font-size:13px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.card{background:rgba(255,255,255,0.05);border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform 0.2s;}
+.card:hover{transform:scale(1.05);}
+.sprite{width:90px;height:90px;border-radius:12px;background:#123;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.sprite img{width:100%;height:100%;object-fit:cover;border-radius:12px;}
+.btn{background:#4CAF50;color:#042018;border:0;padding:6px 10px;border-radius:10px;cursor:pointer;margin-top:6px;transition:background 0.2s;}
+.btn:hover{background:#45a049;}
+.bottom-nav{display:flex;justify-content:space-around;background:rgba(255,255,255,0.05);padding:6px 0;font-size:12px;}
+.nav-item{text-align:center;cursor:pointer;flex:1;transition:background 0.3s, transform 0.2s;}
+.nav-item:hover{transform:scale(1.05);}
+.nav-item div:first-child{font-size:18px;}
+.nav-item.active{background:rgba(255,255,255,0.1);border-radius:8px;}
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.9);padding:20px;border-radius:15px;width:85%;max-width:300px;display:none;z-index:1000;transition:opacity 0.3s;opacity:0;}
+.popup.active{display:block;opacity:1;}
+.popup img{width:100%;border-radius:12px;margin-bottom:10px;}
+.popup h3{margin:4px 0;}
+.popup .muted{font-size:12px;}
+.popup .close-btn{margin-top:10px;padding:5px 10px;border:none;border-radius:8px;background:#4CAF50;color:#042018;cursor:pointer;}
+.featured-trashmon{width:120px;height:120px;margin:0 auto 10px;border-radius:20px;overflow:hidden;border:3px solid #4CAF50;display:flex;align-items:center;justify-content:center;background:#123;transition:transform 0.3s;}
+.featured-trashmon:hover{transform:scale(1.05);}
+.featured-trashmon img{width:100%;height:100%;object-fit:cover;}
+.sub-tabs{display:flex;justify-content:space-around;margin-bottom:8px;}
+.sub-tab{flex:1;text-align:center;padding:6px 0;cursor:pointer;border-radius:10px;background:rgba(255,255,255,0.05);transition:background 0.3s, transform 0.2s;}
+.sub-tab.active{background:#4CAF50;color:#042018;font-weight:700;}
+.sub-tab:hover{transform:scale(1.05);}
+.sub-section{display:none;transition:opacity 0.3s;opacity:0;}
+.sub-section.active{display:block;opacity:1;}
+</style>
+</head>
+<body>
+<div class="app">
+<header>TrashMon Go — Prototype</header>
+
+<section id="collection" class="screen active">
+<h2>Collection</h2>
+<div class="featured-trashmon"><img src="https://placehold.co/120x120?text=PETMon+Hat" alt="Featured TrashMon"></div>
+<div class="sub-tabs">
+<div class="sub-tab active" data-section="trashmon">TrashMon</div>
+<div class="sub-tab" data-section="costume">Costumes</div>
+<div class="sub-tab" data-section="items">Items</div>
+</div>
+<div id="trashmon" class="sub-section active">
+<div class="grid-3">
+<div class="card" data-name="PETMon" data-level="Lv7" data-img="https://placehold.co/90x90?text=PETMon"><div class="sprite"><img src="https://placehold.co/90x90?text=PETMon"></div><div>PETMon</div><div class="muted">Lv7</div></div>
+<div class="card" data-name="Battamon" data-level="Lv4" data-img="https://placehold.co/90x90?text=Battamon"><div class="sprite"><img src="https://placehold.co/90x90?text=Battamon"></div><div>Battamon</div><div class="muted">Lv4</div></div>
+</div>
+</div>
+<div id="costume" class="sub-section">
+<div class="grid-3">
+<div class="card" data-name="Wizard Hat" data-stats="Defense +5" data-img="https://placehold.co/90x90?text=Wizard+Hat"><div class="sprite"><img src="https://placehold.co/90x90?text=Wizard+Hat"></div><div>Wizard Hat</div></div>
+<div class="card" data-name="Knight Armor" data-stats="Defense +15" data-img="https://placehold.co/90x90?text=Knight+Armor"><div class="sprite"><img src="https://placehold.co/90x90?text=Knight+Armor"></div><div>Knight Armor</div></div>
+</div>
+</div>
+<div id="items" class="sub-section">
+<div class="grid-3">
+<div class="card" data-name="Aurora Gem" data-stats="Magic +10" data-img="https://placehold.co/90x90?text=Gem"><div class="sprite"><img src="https://placehold.co/90x90?text=Gem"></div><div>Aurora Gem</div><div class="muted">Epic</div></div>
+<div class="card" data-name="Recycled Badge" data-stats="Charm +3" data-img="https://placehold.co/90x90?text=Badge"><div class="sprite"><img src="https://placehold.co/90x90?text=Badge"></div><div>Recycled Badge</div><div class="muted">Rare</div></div>
+</div>
+</div>
+</section>
+
+<section id="market" class="screen">
+<h2>Marketplace</h2>
+<div class="sub-tabs">
+<div class="sub-tab active" data-section="eco-swap">EcoSwap</div>
+<div class="sub-tab" data-section="trashmon-market">TrashMon Market</div>
+</div>
+<div id="eco-swap" class="sub-section active">
+<div class="grid-3">
+<div class="card" data-name="Recycled Jacket" data-stats="Swap" data-img="https://placehold.co/90x90?text=Jacket"><div class="sprite"><img src="https://placehold.co/90x90?text=Jacket"></div><div>Recycled Jacket</div><div class="muted">Swap</div></div>
+</div>
+</div>
+<div id="trashmon-market" class="sub-section">
+<div class="grid-3">
+<div class="card" data-name="EcoKing Crown" data-stats="1200 EcoPoints" data-img="https://placehold.co/90x90?text=Crown"><div class="sprite"><img src="https://placehold.co/90x90?text=Crown"></div><div>EcoKing Crown</div><div class="muted">1200 EcoPoints</div></div>
+</div>
+</div>
+</section>
+
+<section id="ar" class="screen">
+<h2>AR Mode</h2>
+<div style="height:400px;border-radius:12px;overflow:hidden;background:#1a2b3c;display:flex;align-items:flex-end;justify-content:center;"><div style="background:rgba(0,0,0,0.65);padding:10px;border-radius:10px;text-align:center;width:85%;margin-bottom:12px;">Found a TrashMon!<br><span class="muted">PETMon appeared — capture to gain EcoPoints</span><br><button class="btn">Capture</button></div></div>
+</section>
+
+<section id="settings" class="screen">
+<h2>Settings</h2>
+<p class="muted">Here you can configure your app preferences, notifications, and more.</p>
+</section>
+
+<div id="popup" class="popup"><img id="popup-img" src=""><h3 id="popup-name"></h3><p id="popup-stats" class="muted"></p><p id="popup-story" class="muted"></p><button class="close-btn" id="popup-close-btn">Close</button></div>
+
+<div class="bottom-nav">
+<div class="nav-item active" data-target="collection"><div>🏆</div>Collection</div>
+<div class="nav-item" data-target="market"><div>🛒</div>Market</div>
+<div class="nav-item" data-target="ar"><div>📍</div>AR</div>
+<div class="nav-item" data-target="settings"><div>⚙️</div>Settings</div>
+</div>
+
+<script>
+const screens=document.querySelectorAll('.screen');
+const navItems=document.querySelectorAll('.nav-item');
+const popup=document.getElementById('popup');
+const popupCloseBtn=document.getElementById('popup-close-btn');
+
+function navigate(id){
+  screens.forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  navItems.forEach(n=>n.classList.remove('active'));
+  navItems.forEach(n=>{if(n.dataset.target===id)n.classList.add('active');});
+}
+
+navItems.forEach(n=>n.addEventListener('click',()=>navigate(n.dataset.target)));
+popupCloseBtn.addEventListener('click',()=>popup.classList.remove('active'));
+
+// Sub-tabs logic
+document.querySelectorAll('.sub-tabs').forEach(tabGroup=>{
+  const tabs=tabGroup.querySelectorAll('.sub-tab');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      const parentScreen=tab.closest('.screen');
+      if(!parentScreen) return;
+      const sectionId=tab.dataset.section;
+      parentScreen.querySelectorAll('.sub-section').forEach(s=>s.classList.remove('active'));
+      const targetSection=parentScreen.querySelector('#'+sectionId);
+      if(targetSection) targetSection.classList.add('active');
+      tabs.forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+});
+
+// Card popup logic
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const name=card.dataset.name||'';
+    const stats=card.dataset.level||card.dataset.stats||'';
+    const img=card.dataset.img||'';
+    document.getElementById('popup-name').textContent=name;
+    document.getElementById('popup-stats').textContent=stats;
+    document.getElementById('popup-story').textContent='Description here';
+    document.getElementById('popup-img').src=img;
+    popup.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
